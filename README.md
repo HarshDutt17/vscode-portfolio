@@ -1,6 +1,6 @@
 # VS Code Portfolio
 
-Personal portfolio of **Harsh Dutt**, styled as a minimal VS Code workspace. Live at [hx4sh.vercel.app](https://hx4sh.vercel.app).
+Personal portfolio of **Harsh Dutt**, styled as a minimal VS Code workspace. Live at [hx4sh-vs.vercel.app](https://hx4sh-vs.vercel.app).
 
 Built with Next.js 14, React 18 and CSS Modules — no UI framework.
 

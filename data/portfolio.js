@@ -10,7 +10,7 @@ export const profile = {
   email: 'harshdatt17@gmail.com',
   github: 'HarshDutt17',
   linkedin: 'harshdutt17',
-  site: 'https://hx4sh.vercel.app',
+  site: 'https://hx4sh-vs.vercel.app',
   resume: '/resume.pdf',
   available: true,
 };
