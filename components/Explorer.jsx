@@ -1,79 +1,61 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { useState } from 'react';
-import ChevronRight from '../components/icons/ChevronRight';
-import styles from '../styles/Explorer.module.css';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
+import { ChevronRight } from './Icons';
+import { files, socials } from '../data/portfolio';
+import styles from '../styles/Shell.module.css';
 
-const explorerItems = [
-  {
-    name: 'home.jsx',
-    path: '/',
-    icon: 'react_icon.svg',
-  },
-  {
-    name: 'about.html',
-    path: '/about',
-    icon: 'html_icon.svg',
-  },
-  {
-    name: 'contact.css',
-    path: '/contact',
-    icon: 'css_icon.svg',
-  },
-  {
-    name: 'experience.js',
-    path: '/experience',
-    icon: 'js_icon.svg',
-  },
-  {
-    name: 'github.md',
-    path: '/github',
-    icon: 'markdown_icon.svg',
-  },
-];
-
-const Explorer = () => {
-  const [portfolioOpen, setPortfolioOpen] = useState(true);
-
+function Section({ title, children }) {
+  const [open, setOpen] = useState(true);
   return (
-    <div className={styles.explorer}>
-      <p className={styles.title}>Explorer</p>
-      <div>
-        <input
-          type="checkbox"
-          className={styles.checkbox}
-          id="portfolio-checkbox"
-          checked={portfolioOpen}
-          onChange={() => setPortfolioOpen(!portfolioOpen)}
-        />
-        <label htmlFor="portfolio-checkbox" className={styles.heading}>
-          <ChevronRight
-            className={styles.chevron}
-            style={portfolioOpen ? { transform: 'rotate(90deg)' } : {}}
-          />
-          Portfolio
-        </label>
-        <div
-          className={styles.files}
-          style={portfolioOpen ? { display: 'block' } : { display: 'none' }}
-        >
-          {explorerItems.map((item) => (
-            <Link href={item.path} key={item.name}>
-              <div className={styles.file}>
-                <Image
-                  src={`/${item.icon}`}
-                  alt={item.name}
-                  height={18}
-                  width={18}
-                />{' '}
-                <p>{item.name}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+    <div className={styles.explorerSection}>
+      <button className={styles.explorerHeading} onClick={() => setOpen(!open)} aria-expanded={open}>
+        <ChevronRight size={14} className={styles.chevron} data-open={open} />
+        {title}
+      </button>
+      <div className={styles.collapse} data-open={open}>
+        <div>{children}</div>
       </div>
     </div>
   );
-};
+}
 
-export default Explorer;
+export default function Explorer({ open }) {
+  const { pathname } = useRouter();
+  const ref = useRef(null);
+
+  // React 18 has no typed `inert` prop; set it directly so hidden links aren't focusable.
+  useEffect(() => {
+    if (ref.current) ref.current.inert = !open;
+  }, [open]);
+
+  return (
+    <aside ref={ref} className={styles.explorer} aria-label="Explorer" aria-hidden={!open}>
+      <div className={styles.explorerInner}>
+        <p className={styles.explorerTitle}>Explorer</p>
+        <Section title="Portfolio">
+          {files.map((f) => (
+            <Link
+              key={f.path}
+              href={f.path}
+              className={`${styles.file} ${pathname === f.path ? styles.fileActive : ''}`}
+              aria-current={pathname === f.path ? 'page' : undefined}
+            >
+              <Image src={f.icon} alt="" width={16} height={16} />
+              <span>{f.name}</span>
+            </Link>
+          ))}
+        </Section>
+        <Section title="Links">
+          {socials.map((s) => (
+            <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" className={styles.file}>
+              <span className={styles.fileDot} />
+              <span>{s.key}</span>
+            </a>
+          ))}
+        </Section>
+      </div>
+    </aside>
+  );
+}

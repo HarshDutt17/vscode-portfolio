@@ -1,5 +1,171 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400&display=swap');
+/* ==========================================================================
+   Design tokens
+   ========================================================================== */
+:root {
+  /* Spacing — 4px base scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
 
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 480ms;
+
+  /* Layout */
+  --titlebar-h: 40px;
+  --statusbar-h: 26px;
+  --activity-w: 52px;
+  --explorer-w: 244px;
+  --tabs-h: 40px;
+  --content-max: 880px;
+
+  /* Fonts (populated by next/font in _app) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Ayu Dark (default) */
+  --bg: #0b0e14;
+  --bg-chrome: #0d1017;
+  --bg-elevated: #11151c;
+  --bg-hover: #161b24;
+  --border: #1b212b;
+  --border-strong: #272e3a;
+  --text: #d9d7ce;
+  --text-muted: #8a8f98;
+  --text-subtle: #5c6370;
+  --accent: #e6b450;
+  --accent-fg: #0b0e14;
+  --success: #7fd962;
+  --syntax-key: #59c2ff;
+  --syntax-string: #aad94c;
+  --syntax-punct: #8a8f98;
+  color-scheme: dark;
+}
+
+[data-theme='github-dark'] {
+  --bg: #0d1117;
+  --bg-chrome: #010409;
+  --bg-elevated: #161b22;
+  --bg-hover: #1c2129;
+  --border: #21262d;
+  --border-strong: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8d96a0;
+  --text-subtle: #6e7681;
+  --accent: #f78166;
+  --accent-fg: #0d1117;
+  --success: #3fb950;
+  --syntax-key: #79c0ff;
+  --syntax-string: #a5d6ff;
+  --syntax-punct: #8d96a0;
+}
+
+[data-theme='dracula'] {
+  --bg: #282a36;
+  --bg-chrome: #21222c;
+  --bg-elevated: #2e303e;
+  --bg-hover: #343746;
+  --border: #343746;
+  --border-strong: #44475a;
+  --text: #f8f8f2;
+  --text-muted: #a4a8c2;
+  --text-subtle: #6272a4;
+  --accent: #bd93f9;
+  --accent-fg: #21222c;
+  --success: #50fa7b;
+  --syntax-key: #8be9fd;
+  --syntax-string: #f1fa8c;
+  --syntax-punct: #a4a8c2;
+}
+
+[data-theme='nord'] {
+  --bg: #2e3440;
+  --bg-chrome: #272c36;
+  --bg-elevated: #343a47;
+  --bg-hover: #3b4252;
+  --border: #3b4252;
+  --border-strong: #4c566a;
+  --text: #eceff4;
+  --text-muted: #a6aebd;
+  --text-subtle: #7b869a;
+  --accent: #88c0d0;
+  --accent-fg: #2e3440;
+  --success: #a3be8c;
+  --syntax-key: #81a1c1;
+  --syntax-string: #a3be8c;
+  --syntax-punct: #a6aebd;
+}
+
+[data-theme='night-owl'] {
+  --bg: #011627;
+  --bg-chrome: #01111d;
+  --bg-elevated: #06203a;
+  --bg-hover: #0b2942;
+  --border: #0e2a44;
+  --border-strong: #1d3b53;
+  --text: #d6deeb;
+  --text-muted: #8ba3bd;
+  --text-subtle: #5f7e97;
+  --accent: #7fdbca;
+  --accent-fg: #011627;
+  --success: #addb67;
+  --syntax-key: #82aaff;
+  --syntax-string: #ecc48d;
+  --syntax-punct: #8ba3bd;
+}
+
+[data-theme='github-light'] {
+  --bg: #ffffff;
+  --bg-chrome: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --bg-hover: #eef1f4;
+  --border: #e4e8ec;
+  --border-strong: #d0d7de;
+  --text: #1f2328;
+  --text-muted: #59636e;
+  --text-subtle: #818b98;
+  --accent: #0969da;
+  --accent-fg: #ffffff;
+  --success: #1a7f37;
+  --syntax-key: #0550ae;
+  --syntax-string: #0a3069;
+  --syntax-punct: #59636e;
+  color-scheme: light;
+}
+
+:root {
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 40%, transparent);
+  --shadow-lg: 0 24px 64px -16px rgb(0 0 0 / 0.5), 0 0 0 1px var(--border-strong);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -8,80 +174,224 @@
   box-sizing: border-box;
 }
 
-/* Tags */
-.react {
-  border: 0.1rem solid rgb(97, 218, 251);
-}
-.react:hover {
-  background: rgba(97, 218, 251, 0.25);
+html,
+body {
+  height: 100%;
+  overflow: hidden;
 }
 
-.node {
-  border: 0.1rem solid rgb(131, 205, 41);
-}
-.node:hover {
-  background: rgba(131, 205, 41, 0.25);
-}
-
-.mongodb {
-  border: 0.1rem solid rgb(67, 153, 52);
-}
-.mongodb:hover {
-  background: rgba(67, 153, 52, 0.25);
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
-.redux {
-  border: 0.1rem solid rgb(118, 74, 188);
-}
-.redux:hover {
-  background: rgba(118, 74, 188, 0.25);
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.razorpay {
-  border: 0.1rem solid rgb(82, 143, 240);
-}
-.razorpay:hover {
-  background: rgba(82, 143, 240, 0.25);
-}
-
-.material-ui {
-  border: 0.1rem solid rgb(25, 118, 210);
-}
-.material-ui:hover {
-  background: rgba(25, 118, 210, 0.25);
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
-.bulma {
-  border: 0.1rem solid rgb(0, 209, 178);
-}
-.bulma:hover {
-  background: rgb(0, 209, 178, 0.25);
-}
-
-.next {
-  border: 2px solid rgb(0, 112, 243);
-}
-.next:hover {
-  background: rgba(0, 112, 243, 0.25);
+img,
+svg {
+  display: block;
+  max-width: 100%;
 }
 
-.tailwind {
-  border: 2px solid rgb(6, 182, 212);
-}
-.tailwind:hover {
-  background: rgba(6, 182, 212, 0.25);
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
 }
 
-.react-query {
-  border: 2px solid rgb(255, 65, 84);
-}
-.react-query:hover {
-  background: rgba(255, 65, 84, 0.25);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
-.css-modules {
-  border: 2px solid rgb(21, 114, 182);
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
-.css-modules:hover {
-  background: rgba(21, 114, 182, 0.25);
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 3px solid transparent;
+  border-radius: var(--radius-full);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================================================
+   Shared primitives
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+.btn:hover svg.nudge {
+  transform: translateX(3px);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+}
+.btn-ghost {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-subtle);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.lede {
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  max-width: 60ch;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  transition: border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.chip:hover {
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out);
+}
+.card-interactive:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Stagger direct children on page enter. Set --i via inline style or nth-child. */
+.stagger > * {
+  animation: fade-up var(--dur-slow) var(--ease-out) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 40ms; }
+.stagger > *:nth-child(2) { animation-delay: 100ms; }
+.stagger > *:nth-child(3) { animation-delay: 160ms; }
+.stagger > *:nth-child(4) { animation-delay: 220ms; }
+.stagger > *:nth-child(5) { animation-delay: 280ms; }
+.stagger > *:nth-child(6) { animation-delay: 340ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 400ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }

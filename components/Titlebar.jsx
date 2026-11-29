@@ -1,33 +1,28 @@
-import Image from 'next/image';
-import styles from '../styles/Titlebar.module.css';
+import { SearchIcon, DownloadIcon } from './Icons';
+import { profile } from '../data/portfolio';
+import styles from '../styles/Shell.module.css';
 
-const Titlebar = () => {
+export default function Titlebar({ onSearch }) {
   return (
-    <section className={styles.titlebar}>
-      <Image
-        src="/vscode_icon.svg"
-        alt="VSCode Icon"
-        height={15}
-        width={15}
-        className={styles.icon}
-      />
-      <div className={styles.items}>
-        <p>File</p>
-        <p>Edit</p>
-        <p>View</p>
-        <p>Go</p>
-        <p>Run</p>
-        <p>Terminal</p>
-        <p>Help</p>
+    <header className={styles.titlebar}>
+      <div className={styles.titlebarSide}>
+        <span className={styles.lights} aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
       </div>
-      <p className={styles.title}>Harsh Dutt - Visual Studio Code</p>
-      <div className={styles.windowButtons}>
-        <span className={styles.minimize}></span>
-        <span className={styles.maximize}></span>
-        <span className={styles.close}></span>
+      <button className={styles.searchTrigger} onClick={onSearch} aria-label="Search or jump to a page">
+        <SearchIcon size={14} />
+        <span className={styles.searchLabel}>harsh-dutt</span>
+        <kbd className={styles.kbd}>Ctrl K</kbd>
+      </button>
+      <div className={`${styles.titlebarSide} ${styles.titlebarEnd}`}>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={styles.titleAction}>
+          <DownloadIcon size={14} />
+          <span>Resume</span>
+        </a>
       </div>
-    </section>
+    </header>
   );
-};
-
-export default Titlebar;
+}
