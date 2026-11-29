@@ -49,6 +49,13 @@
   color: var(--text);
   font: inherit;
   font-size: var(--text-base);
+  caret-color: var(--accent);
+}
+/* The palette exists to be typed into, so the input is always focused;
+   the global focus ring would also overflow the row and get clipped by the panel. */
+.input:focus,
+.input:focus-visible {
+  outline: none;
 }
 .input::placeholder {
   color: var(--text-subtle);

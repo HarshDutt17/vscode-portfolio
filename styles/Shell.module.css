@@ -369,6 +369,11 @@
 .tabActive img {
   opacity: 1;
 }
+/* inset ring: the tab strip scrolls, so an outer ring would be clipped */
+.tab:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
 .tabActive {
   color: var(--text);
   background: var(--bg);
